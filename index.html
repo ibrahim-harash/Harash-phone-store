@@ -496,12 +496,14 @@
       position: relative;
       height: 215px;
       background: #0e0e12;
+      cursor: zoom-in;
     }
 
     .product-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .q-mark-btn {
@@ -521,6 +523,7 @@
       align-items: center;
       justify-content: center;
       transition: 0.2s ease;
+      z-index: 2;
     }
 
     .q-mark-btn:hover {
@@ -566,6 +569,117 @@
       border: 1px dashed var(--line);
       border-radius: 16px;
       color: var(--text-secondary);
+    }
+
+    /* ================= عارض الصور الكامل مع التكبير ================= */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 7, 0.94);
+      z-index: 1500;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+    }
+
+    .lightbox-overlay.active {
+      display: flex;
+    }
+
+    .lightbox-top {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .lightbox-caption {
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .lightbox-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .lightbox-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 16px 0;
+    }
+
+    #lightbox-img {
+      max-width: 100%;
+      max-height: 75vh;
+      object-fit: contain;
+      border-radius: 12px;
+      transition: transform 0.2s ease;
+      transform-origin: center center;
+      user-select: none;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 12px;
+      z-index: 2;
+    }
+
+    .zoom-btn {
+      background: var(--bg-base);
+      border: 1px solid var(--line);
+      color: var(--text-primary);
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .zoom-level-text {
+      min-width: 48px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--accent);
     }
 
     /* ================= نوافذ التفاصيل والسلة (فاتورة بسيطة) ================= */
@@ -658,13 +772,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: var(--bg-base);
       border: 1px solid var(--accent-border);
       border-radius: 12px;
       padding: 12px 14px;
       margin-top: 12px;
       font-weight: 900;
-      font-size: 1.02rem;
+      font-size: 1rem;
       color: var(--accent);
     }
 
@@ -944,8 +1059,8 @@
               <input type="text" id="prod-name" class="input" placeholder="اسم المنتج" required />
             </div>
             <div class="field">
-              <label>السعر (يدعم k و M)</label>
-              <input type="text" id="prod-price" class="input" placeholder="مثال: 1M أو 250k أو 150$" required />
+              <label>السعر (يدعم k و M و ل.س.ج)</label>
+              <input type="text" id="prod-price" class="input" placeholder="مثال: 1M أو 250k أو 50 ل.س.ج" required />
             </div>
           </div>
 
@@ -977,6 +1092,25 @@
       </div>
     </div>
   </section>
+
+  <!-- عارض الصورة الكاملة مع إمكانية التكبير -->
+  <div id="lightbox-modal" class="lightbox-overlay" onclick="closeLightbox(event)">
+    <div class="lightbox-top" onclick="event.stopPropagation()">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()" ondblclick="toggleZoom()" />
+    </div>
+
+    <div class="zoom-controls" onclick="event.stopPropagation()">
+      <button class="zoom-btn" onclick="zoomImage(-0.25)">-</button>
+      <span id="zoom-label" class="zoom-level-text">100%</span>
+      <button class="zoom-btn" onclick="zoomImage(0.25)">+</button>
+      <button class="zoom-btn" onclick="resetZoom()">إعادة</button>
+    </div>
+  </div>
 
   <!-- نافذة السلة (فاتورة بسيطة) -->
   <div id="cart-modal" class="modal-overlay" onclick="closeCartModal(event)">
@@ -1078,6 +1212,7 @@
 
     let productsData = [];
     let cart = JSON.parse(localStorage.getItem("harash_cart") || "[]");
+    let currentZoom = 1;
     updateCartBadge();
 
     function notify(msg) {
@@ -1092,14 +1227,57 @@
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
-    // قراءة السعر مع دعم k و M وتحديد العملة
+    // فتح الصورة كاملة مع التكبير
+    function applyZoom() {
+      const imgEl = document.getElementById("lightbox-img");
+      const labelEl = document.getElementById("zoom-label");
+      imgEl.style.transform = `scale(${currentZoom})`;
+      labelEl.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    window.openLightbox = function(id) {
+      const prod = productsData.find(p => p.id === id);
+      if (!prod) return;
+      currentZoom = 1;
+      const imgEl = document.getElementById("lightbox-img");
+      imgEl.src = prod.image || "harash.jpg";
+      imgEl.alt = prod.name || "";
+      document.getElementById("lightbox-caption").textContent = prod.name || "";
+      applyZoom();
+      document.getElementById("lightbox-modal").classList.add("active");
+    };
+
+    window.closeLightbox = function(e) {
+      if (!e || e.target.id === "lightbox-modal") {
+        currentZoom = 1;
+        applyZoom();
+        document.getElementById("lightbox-modal").classList.remove("active");
+      }
+    };
+
+    window.zoomImage = function(step) {
+      currentZoom = Math.min(3.5, Math.max(0.75, +(currentZoom + step).toFixed(2)));
+      applyZoom();
+    };
+
+    window.resetZoom = function() {
+      currentZoom = 1;
+      applyZoom();
+    };
+
+    window.toggleZoom = function() {
+      currentZoom = currentZoom > 1 ? 1 : 2;
+      applyZoom();
+    };
+
+    // قراءة السعر مع دعم k و M وتحديد العملة (بما فيها ل.س.ج كـ ليرة سورية جديدة)
     function parsePriceWithSuffix(priceStr) {
       const str = String(priceStr || "").trim();
       const match = str.match(/([\d,]+(?:\.\d+)?)\s*([kKmM])?/);
-      if (!match) return { num: NaN, unit: "" };
+      if (!match) return { num: NaN, unit: "", currencyLabel: "" };
 
       const baseNum = parseFloat(match[1].replace(/,/g, ""));
-      if (isNaN(baseNum)) return { num: NaN, unit: "" };
+      if (isNaN(baseNum)) return { num: NaN, unit: "", currencyLabel: "" };
 
       const suffix = (match[2] || "").toLowerCase();
       let multiplier = 1;
@@ -1109,14 +1287,25 @@
       const finalNum = baseNum * multiplier;
 
       let unit = "";
-      if (str.includes("$")) unit = "$";
-      else if (str.includes("ل.س") || str.includes("ليرة")) unit = "ل.س";
+      let currencyLabel = "";
+      if (str.includes("ل.س.ج")) {
+        unit = "ل.س.ج";
+        currencyLabel = "ليرة سورية جديدة";
+      } else if (str.includes("$")) {
+        unit = "$";
+        currencyLabel = "$";
+      } else if (str.includes("ل.س") || str.includes("ليرة")) {
+        unit = "ل.س";
+        currencyLabel = "ل.س";
+      }
 
-      return { num: finalNum, unit };
+      return { num: finalNum, unit, currencyLabel };
     }
 
     function formatAmount(num, unit) {
-      const formatted = Number.isInteger(num) ? num.toLocaleString("en-US") : num.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      const formatted = Number.isInteger(num)
+        ? num.toLocaleString("en-US")
+        : num.toLocaleString("en-US", { maximumFractionDigits: 2 });
       return unit ? `${formatted} ${unit}` : formatted;
     }
 
@@ -1140,9 +1329,12 @@
         };
       });
 
-      const totalParts = Object.entries(totalsByUnit).map(([bucket, sum]) =>
-        formatAmount(sum, bucket === "رقم" ? "" : bucket)
-      );
+      const totalParts = Object.entries(totalsByUnit).map(([bucket, sum]) => {
+        if (bucket === "ل.س.ج") {
+          return `${formatAmount(sum, "ل.س.ج")} (ليرة سورية جديدة)`;
+        }
+        return formatAmount(sum, bucket === "رقم" ? "" : bucket);
+      });
 
       return { rows, totalText: totalParts.join(" + ") };
     }
@@ -1150,10 +1342,12 @@
     window.orderSingleProduct = function(id) {
       const prod = productsData.find(p => p.id === id);
       if (!prod) return;
+      const { currencyLabel } = parsePriceWithSuffix(prod.price);
+      const currencyNote = currencyLabel === "ليرة سورية جديدة" ? " (ليرة سورية جديدة)" : "";
       const msg =
         `مرحباً متجر حرش فون 👋\n` +
         `الطلب: ${prod.name}\n` +
-        `السعر: ${prod.price}`;
+        `السعر: ${prod.price}${currencyNote}`;
       window.open(buildWhatsAppUrl(msg), "_blank");
     };
 
@@ -1242,30 +1436,34 @@
 
       const { rows, totalText } = getInvoiceData();
 
-      listEl.innerHTML = rows.map(r => `
-        <div class="invoice-row">
-          <div style="min-width: 0; flex: 1;">
-            <div style="font-weight: 800; font-size: 0.94rem;">${escapeText(r.name)}</div>
-            <div style="color: var(--text-secondary); font-size: 0.82rem;">
-              سعر الوحدة: ${escapeText(r.price)} × ${r.qty}
+      listEl.innerHTML = rows.map(r => {
+        const { currencyLabel } = parsePriceWithSuffix(r.price);
+        const unitNote = currencyLabel === "ليرة سورية جديدة" ? " (ليرة سورية جديدة)" : "";
+        return `
+          <div class="invoice-row">
+            <div style="min-width: 0; flex: 1;">
+              <div style="font-weight: 800; font-size: 0.94rem;">${escapeText(r.name)}</div>
+              <div style="color: var(--text-secondary); font-size: 0.82rem;">
+                سعر الوحدة: ${escapeText(r.price)}${escapeText(unitNote)} × ${r.qty}
+              </div>
+              <div style="color: var(--accent); font-weight: 800; font-size: 0.86rem; margin-top: 2px;">
+                المجموع: ${escapeText(r.lineTotalFormatted)}
+              </div>
             </div>
-            <div style="color: var(--accent); font-weight: 800; font-size: 0.86rem; margin-top: 2px;">
-              المجموع: ${escapeText(r.lineTotalFormatted)}
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeCartQty('${r.id}', 1)">+</button>
+              <span style="min-width: 20px; text-align: center; font-weight: 800;">${r.qty}</span>
+              <button class="qty-btn" onclick="changeCartQty('${r.id}', -1)">-</button>
+              <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.76rem;" onclick="removeCartItem('${r.id}')">✕</button>
             </div>
           </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeCartQty('${r.id}', 1)">+</button>
-            <span style="min-width: 20px; text-align: center; font-weight: 800;">${r.qty}</span>
-            <button class="qty-btn" onclick="changeCartQty('${r.id}', -1)">-</button>
-            <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.76rem;" onclick="removeCartItem('${r.id}')">✕</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
 
       totalEl.innerHTML = totalText ? `
         <div class="invoice-total-bar">
           <span>المجموع الكلي</span>
-          <span>${escapeText(totalText)}</span>
+          <span style="text-align: left;">${escapeText(totalText)}</span>
         </div>
       ` : "";
 
@@ -1436,9 +1634,9 @@
         const cartLabel = inCart ? `+ للسلة (${inCart.qty})` : "+ للسلة";
         return `
           <article class="product-card">
-            <div class="product-media">
+            <div class="product-media" onclick="openLightbox('${p.id}')" title="انقر لعرض الصورة كاملة">
               <img src="${p.image || 'harash.jpg'}" alt="${escapeText(p.name)}" onerror="this.src='harash.jpg'" />
-              <button class="q-mark-btn" title="معلومات المنتج" onclick="openInfoModal('${p.id}')">؟</button>
+              <button class="q-mark-btn" title="معلومات المنتج" onclick="event.stopPropagation(); openInfoModal('${p.id}')">؟</button>
             </div>
             <div class="product-content">
               <h3 class="product-name">${escapeText(p.name)}</h3>
