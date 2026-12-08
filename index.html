@@ -19,7 +19,6 @@
       --text-secondary: #9ca3af;
       --line: rgba(255, 255, 255, 0.08);
       --danger: #ef4444;
-      --whatsapp: #22c55e;
     }
 
     * {
@@ -100,10 +99,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 11, 13, 0.92);
+      background: rgba(11, 11, 13, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 10px 16px;
+      padding: 10px 14px;
     }
 
     .header-inner {
@@ -118,22 +117,22 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      min-width: 0;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .brand-logo img {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--accent-border);
@@ -141,7 +140,7 @@
 
     .brand-logo span {
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.95rem;
       color: var(--text-primary);
       white-space: nowrap;
     }
@@ -154,16 +153,17 @@
       padding: 3px;
       border-radius: 10px;
       border: 1px solid var(--line);
+      flex-shrink: 0;
     }
 
     .nav-btn {
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       white-space: nowrap;
       transition: 0.2s ease;
@@ -189,12 +189,13 @@
       background: var(--accent-soft);
       border: 1px solid var(--accent-border);
       color: #fdba74;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 10px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: 0.2s ease;
     }
 
@@ -207,15 +208,16 @@
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       color: var(--text-primary);
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
+      flex-shrink: 0;
       transition: 0.2s ease;
     }
 
@@ -262,15 +264,15 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 9px 12px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       cursor: pointer;
       transition: 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       text-decoration: none;
     }
 
@@ -586,7 +588,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: 18px;
-      max-width: 460px;
+      max-width: 470px;
       width: 100%;
       padding: 22px;
       position: relative;
@@ -651,10 +653,38 @@
       margin-bottom: 10px;
     }
 
+    .cart-summary-box {
+      background: var(--bg-base);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 8px;
+    }
+
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .cart-summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--accent);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
     .qty-controls {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .qty-btn {
@@ -794,13 +824,17 @@
       font-size: 0.85rem;
     }
 
-    @media (max-width: 580px) {
-      header { padding: 10px 10px; }
-      .brand-group { gap: 6px; }
-      .brand-logo img { width: 28px; height: 28px; }
-      .brand-logo span { font-size: 0.86rem; }
-      .nav-btn { padding: 5px 8px; font-size: 0.78rem; }
-      .cart-pill, .admin-pill { padding: 5px 8px; font-size: 0.78rem; }
+    @media (max-width: 560px) {
+      header { padding: 8px 8px; }
+      .header-inner { gap: 4px; }
+      .brand-group { gap: 4px; }
+      .brand-logo { gap: 4px; }
+      .brand-logo img { width: 24px; height: 24px; }
+      .brand-logo span { font-size: 0.78rem; }
+      .nav-links { padding: 2px; gap: 2px; }
+      .nav-btn { padding: 4px 6px; font-size: 0.72rem; }
+      .header-left { gap: 4px; }
+      .cart-pill, .admin-pill { padding: 4px 7px; font-size: 0.72rem; }
       .hero-title { font-size: 1.65rem; }
       .search-box { width: 100%; }
     }
@@ -962,7 +996,8 @@
       <button class="modal-x" onclick="closeCartModal()">✕</button>
       <h3 style="margin-bottom: 14px; color: var(--accent);">🛒 سلة الطلبات</h3>
       <div id="cart-items-list"></div>
-      <div id="cart-footer-actions" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;"></div>
+      <div id="cart-summary-area"></div>
+      <div id="cart-footer-actions" style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
   </div>
 
@@ -1062,14 +1097,64 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(notify._t);
-      notify._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+      notify._t = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
     function buildWhatsAppUrl(text) {
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
-    // طلب منتج واحد مباشرة عبر واتساب
+    // استخراج الرقم والعملة من نص السعر لحساب المجموع بدقة
+    function parsePriceParts(priceStr) {
+      const str = String(priceStr || "");
+      const cleanNumStr = str.replace(/,/g, "").match(/[\d.]+/);
+      const num = cleanNumStr ? parseFloat(cleanNumStr[0]) : NaN;
+      let unit = "";
+      if (str.includes("$") || /usd/i.test(str)) unit = "$";
+      else if (str.includes("ل.س") || str.includes("ليرة")) unit = "ل.س";
+      return { num, unit, raw: str };
+    }
+
+    function formatNumber(n) {
+      return Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2);
+    }
+
+    function calculateCartTotals() {
+      const totalsByUnit = {};
+      let hasUnparseable = false;
+
+      const detailedItems = cart.map(item => {
+        const { num, unit } = parsePriceParts(item.price);
+        if (!isNaN(num)) {
+          const lineTotal = num * item.qty;
+          const key = unit || "وحدة";
+          totalsByUnit[key] = (totalsByUnit[key] || 0) + lineTotal;
+          return {
+            ...item,
+            numericPrice: num,
+            unit: key,
+            lineTotal,
+            lineText: `${formatNumber(lineTotal)} ${unit}`.trim()
+          };
+        } else {
+          hasUnparseable = true;
+          return {
+            ...item,
+            numericPrice: null,
+            unit: "",
+            lineTotal: null,
+            lineText: `${item.price} × ${item.qty}`
+          };
+        }
+      });
+
+      const summaryParts = Object.entries(totalsByUnit).map(
+        ([u, val]) => `${formatNumber(val)} ${u === "وحدة" ? "" : u}`.trim()
+      );
+
+      return { detailedItems, summaryParts, hasUnparseable };
+    }
+
     window.orderSingleProduct = function(id) {
       const prod = productsData.find(p => p.id === id);
       if (!prod) return;
@@ -1081,16 +1166,24 @@
       window.open(buildWhatsAppUrl(msg), "_blank");
     };
 
-    // إدارة السلة البسيطة
     function saveCart() {
       localStorage.setItem("harash_cart", JSON.stringify(cart));
       updateCartBadge();
+      updateCardButtonsCount();
       renderCartModal();
     }
 
     function updateCartBadge() {
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       document.getElementById("cart-count").textContent = totalQty;
+    }
+
+    function updateCardButtonsCount() {
+      document.querySelectorAll("[data-cart-btn-id]").forEach(btn => {
+        const id = btn.getAttribute("data-cart-btn-id");
+        const found = cart.find(x => x.id === id);
+        btn.textContent = found ? `+ للسلة (${found.qty})` : "+ للسلة";
+      });
     }
 
     window.addToCart = function(id) {
@@ -1103,7 +1196,8 @@
         cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
       }
       saveCart();
-      notify("تمت الإضافة إلى السلة");
+      const currentQty = existing ? existing.qty : 1;
+      notify(`تمت الإضافة (${currentQty} قطع من ${prod.name})`);
     };
 
     window.changeCartQty = function(id, delta) {
@@ -1128,32 +1222,54 @@
 
     window.checkoutCartWhatsApp = function() {
       if (!cart.length) return;
+      const { detailedItems, summaryParts } = calculateCartTotals();
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+
       let lines = [
         "مرحباً متجر حرش فون 👋",
-        "أرغب بطلب المنتجات التالية من السلة:",
-        ""
+        "تفاصيل الطلب من السلة:",
+        "------------------------"
       ];
-      cart.forEach((item, idx) => {
-        lines.push(`${idx + 1}. ${item.name} — العدد: ${item.qty} — السعر: ${item.price}`);
+
+      detailedItems.forEach((item, idx) => {
+        lines.push(`${idx + 1}. ${item.name}`);
+        lines.push(`   العدد: ${item.qty} | السعر: ${item.price} | المجموع: ${item.lineText}`);
       });
+
+      lines.push("------------------------");
+      lines.push(`عدد القطع الإجمالي: ${totalQty}`);
+      if (summaryParts.length) {
+        lines.push(`المجموع الكلي: ${summaryParts.join(" + ")}`);
+      }
+
       window.open(buildWhatsAppUrl(lines.join("\n")), "_blank");
     };
 
     function renderCartModal() {
       const listEl = document.getElementById("cart-items-list");
+      const summaryEl = document.getElementById("cart-summary-area");
       const footerEl = document.getElementById("cart-footer-actions");
 
       if (!cart.length) {
         listEl.innerHTML = `<div class="empty-box" style="padding: 28px 12px;">السلة فارغة حالياً.</div>`;
+        summaryEl.innerHTML = "";
         footerEl.innerHTML = "";
         return;
       }
 
-      listEl.innerHTML = cart.map(item => `
+      const { detailedItems, summaryParts } = calculateCartTotals();
+      const totalQty = cart.reduce((s, x) => s + x.qty, 0);
+
+      listEl.innerHTML = detailedItems.map(item => `
         <div class="cart-row">
           <div style="min-width: 0; flex: 1;">
             <div style="font-weight: 800; font-size: 0.94rem;">${escapeText(item.name)}</div>
-            <div style="color: var(--accent); font-size: 0.84rem; font-weight: 700;">${escapeText(item.price)}</div>
+            <div style="color: var(--text-secondary); font-size: 0.8rem;">
+              السعر: ${escapeText(item.price)} × ${item.qty}
+            </div>
+            <div style="color: var(--accent); font-size: 0.85rem; font-weight: 800; margin-top: 2px;">
+              مجموع الصنف: ${escapeText(item.lineText)}
+            </div>
           </div>
           <div class="qty-controls">
             <button class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
@@ -1163,6 +1279,25 @@
           </div>
         </div>
       `).join("");
+
+      const totalDisplay = summaryParts.length ? summaryParts.join(" + ") : "حسب الأسعار المحددة";
+
+      summaryEl.innerHTML = `
+        <div class="cart-summary-box">
+          <div class="cart-summary-line">
+            <span>عدد أنواع المنتجات:</span>
+            <strong>${cart.length}</strong>
+          </div>
+          <div class="cart-summary-line">
+            <span>إجمالي عدد القطع:</span>
+            <strong>${totalQty}</strong>
+          </div>
+          <div class="cart-summary-total">
+            <span>المجموع الكلي:</span>
+            <span>${escapeText(totalDisplay)}</span>
+          </div>
+        </div>
+      `;
 
       footerEl.innerHTML = `
         <button class="btn btn-wa-solid" style="width: 100%; padding: 11px;" onclick="checkoutCartWhatsApp()">
@@ -1185,7 +1320,6 @@
       }
     };
 
-    // التنقل بين الصفحات
     window.navigateTo = function(viewName) {
       document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
       document.getElementById("nav-home").classList.remove("active");
@@ -1327,22 +1461,26 @@
         return;
       }
 
-      grid.innerHTML = items.map(p => `
-        <article class="product-card">
-          <div class="product-media">
-            <img src="${p.image || 'harash.jpg'}" alt="${escapeText(p.name)}" onerror="this.src='harash.jpg'" />
-            <button class="q-mark-btn" title="معلومات المنتج" onclick="openInfoModal('${p.id}')">؟</button>
-          </div>
-          <div class="product-content">
-            <h3 class="product-name">${escapeText(p.name)}</h3>
-            <div class="product-price">${escapeText(p.price)}</div>
-            <div class="product-actions">
-              <button class="btn btn-wa" onclick="orderSingleProduct('${p.id}')">طلب واتساب</button>
-              <button class="btn btn-primary" onclick="addToCart('${p.id}')">+ للسلة</button>
+      grid.innerHTML = items.map(p => {
+        const inCart = cart.find(c => c.id === p.id);
+        const cartLabel = inCart ? `+ للسلة (${inCart.qty})` : "+ للسلة";
+        return `
+          <article class="product-card">
+            <div class="product-media">
+              <img src="${p.image || 'harash.jpg'}" alt="${escapeText(p.name)}" onerror="this.src='harash.jpg'" />
+              <button class="q-mark-btn" title="معلومات المنتج" onclick="openInfoModal('${p.id}')">؟</button>
             </div>
-          </div>
-        </article>
-      `).join("");
+            <div class="product-content">
+              <h3 class="product-name">${escapeText(p.name)}</h3>
+              <div class="product-price">${escapeText(p.price)}</div>
+              <div class="product-actions">
+                <button class="btn btn-wa" onclick="orderSingleProduct('${p.id}')">طلب واتساب</button>
+                <button class="btn btn-primary" data-cart-btn-id="${p.id}" onclick="addToCart('${p.id}')">${cartLabel}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
     }
 
     window.filterProducts = function() {
