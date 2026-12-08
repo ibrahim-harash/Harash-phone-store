@@ -19,6 +19,7 @@
       --text-secondary: #9ca3af;
       --line: rgba(255, 255, 255, 0.08);
       --danger: #ef4444;
+      --whatsapp: #22c55e;
     }
 
     * {
@@ -94,7 +95,7 @@
       100% { width: 100%; }
     }
 
-    /* ================= الشريط العلوي (سطر واحد أنيق) ================= */
+    /* ================= الشريط العلوي ================= */
     header {
       position: sticky;
       top: 0;
@@ -111,13 +112,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
@@ -159,10 +160,10 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       cursor: pointer;
       white-space: nowrap;
       transition: 0.2s ease;
@@ -177,20 +178,44 @@
       color: #fff;
     }
 
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cart-pill {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #fdba74;
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .cart-pill:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
     .admin-pill {
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       color: var(--text-primary);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 10px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
-      flex-shrink: 0;
       transition: 0.2s ease;
     }
 
@@ -237,15 +262,16 @@
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 18px;
+      padding: 9px 14px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: 0.2s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
+      text-decoration: none;
     }
 
     .btn-primary {
@@ -255,6 +281,27 @@
 
     .btn-primary:hover {
       background: #ea580c;
+    }
+
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .btn-wa:hover {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+
+    .btn-wa-solid {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .btn-wa-solid:hover {
+      background: #15803d;
     }
 
     .btn-ghost {
@@ -424,7 +471,7 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 20px;
     }
 
@@ -489,24 +536,24 @@
     .product-name {
       font-size: 1.02rem;
       font-weight: 800;
-      margin-bottom: 10px;
+      margin-bottom: 6px;
       line-height: 1.45;
-    }
-
-    .product-bottom {
-      margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
     }
 
     .product-price {
       font-weight: 800;
       color: var(--accent);
-      font-size: 1.02rem;
+      font-size: 1.04rem;
+      margin-bottom: 12px;
+    }
+
+    .product-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .empty-box {
@@ -519,7 +566,7 @@
       color: var(--text-secondary);
     }
 
-    /* ================= نوافذ التفاصيل والتعديل ================= */
+    /* ================= نوافذ التفاصيل والسلة والتعديل ================= */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -539,10 +586,12 @@
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       border-radius: 18px;
-      max-width: 450px;
+      max-width: 460px;
       width: 100%;
       padding: 22px;
       position: relative;
+      max-height: 88vh;
+      overflow-y: auto;
     }
 
     .modal-x {
@@ -565,7 +614,7 @@
     }
 
     .modal-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--accent);
       padding-left: 28px;
@@ -588,6 +637,40 @@
       color: var(--text-primary);
       white-space: pre-line;
       font-size: 0.94rem;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* ================= لوحة الأدمن ================= */
@@ -711,13 +794,13 @@
       font-size: 0.85rem;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 580px) {
       header { padding: 10px 10px; }
-      .brand-group { gap: 8px; }
-      .brand-logo img { width: 30px; height: 30px; }
-      .brand-logo span { font-size: 0.92rem; }
-      .nav-btn { padding: 5px 9px; font-size: 0.8rem; }
-      .admin-pill { padding: 5px 9px; font-size: 0.8rem; }
+      .brand-group { gap: 6px; }
+      .brand-logo img { width: 28px; height: 28px; }
+      .brand-logo span { font-size: 0.86rem; }
+      .nav-btn { padding: 5px 8px; font-size: 0.78rem; }
+      .cart-pill, .admin-pill { padding: 5px 8px; font-size: 0.78rem; }
       .hero-title { font-size: 1.65rem; }
       .search-box { width: 100%; }
     }
@@ -725,7 +808,7 @@
 </head>
 <body>
 
-  <!-- شاشة الترحيب (تختفي تلقائياً خلال ثانيتين) -->
+  <!-- شاشة الترحيب (ثانيتين بالضبط) -->
   <div id="splash-screen">
     <img src="harash.jpg" alt="شعار حرش فون" class="splash-logo" onerror="this.style.display='none'" />
     <div class="splash-name">حرش فون</div>
@@ -749,10 +832,15 @@
         </nav>
       </div>
 
-      <button class="admin-pill" id="nav-admin" onclick="navigateTo('admin')">
-        <span class="admin-dot"></span>
-        <span>الأدمن</span>
-      </button>
+      <div class="header-left">
+        <button class="cart-pill" onclick="openCartModal()">
+          السلة (<span id="cart-count">0</span>)
+        </button>
+        <button class="admin-pill" id="nav-admin" onclick="navigateTo('admin')">
+          <span class="admin-dot"></span>
+          <span>الأدمن</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -868,6 +956,16 @@
     </div>
   </section>
 
+  <!-- نافذة سلة المنتجات -->
+  <div id="cart-modal" class="modal-overlay" onclick="closeCartModal(event)">
+    <div class="modal-card">
+      <button class="modal-x" onclick="closeCartModal()">✕</button>
+      <h3 style="margin-bottom: 14px; color: var(--accent);">🛒 سلة الطلبات</h3>
+      <div id="cart-items-list"></div>
+      <div id="cart-footer-actions" style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
+
   <!-- نافذة معلومات المنتج (؟) -->
   <div id="info-modal" class="modal-overlay" onclick="closeInfoModal(event)">
     <div class="modal-card">
@@ -930,6 +1028,8 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
+    const WHATSAPP_NUMBER = "963945682363";
+
     const firebaseConfig = {
       apiKey: "AIzaSyDWV78z21fvAbR6OIO9rOMXtQ5H92Pf6d8",
       authDomain: "store-89157.firebaseapp.com",
@@ -948,22 +1048,144 @@
 
     setPersistence(auth, browserLocalPersistence).catch(console.error);
 
-    // إغلاق شاشة الترحيب خلال ثانيتين كحد أقصى بغض النظر عن الصورة
     setTimeout(() => {
       const splash = document.getElementById("splash-screen");
       if (splash) splash.classList.add("hidden");
     }, 2000);
 
     let productsData = [];
+    let cart = JSON.parse(localStorage.getItem("harash_cart") || "[]");
+    updateCartBadge();
 
     function notify(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(notify._t);
-      notify._t = setTimeout(() => { el.style.display = "none"; }, 2800);
+      notify._t = setTimeout(() => { el.style.display = "none"; }, 2600);
     }
 
+    function buildWhatsAppUrl(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    // طلب منتج واحد مباشرة عبر واتساب
+    window.orderSingleProduct = function(id) {
+      const prod = productsData.find(p => p.id === id);
+      if (!prod) return;
+      const msg =
+        `مرحباً متجر حرش فون 👋\n` +
+        `أرغب بطلب المنتج التالي:\n` +
+        `• المنتج: ${prod.name}\n` +
+        `• السعر: ${prod.price}`;
+      window.open(buildWhatsAppUrl(msg), "_blank");
+    };
+
+    // إدارة السلة البسيطة
+    function saveCart() {
+      localStorage.setItem("harash_cart", JSON.stringify(cart));
+      updateCartBadge();
+      renderCartModal();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalQty;
+    }
+
+    window.addToCart = function(id) {
+      const prod = productsData.find(p => p.id === id);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+      }
+      saveCart();
+      notify("تمت الإضافة إلى السلة");
+    };
+
+    window.changeCartQty = function(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(x => x.id !== id);
+      }
+      saveCart();
+    };
+
+    window.removeCartItem = function(id) {
+      cart = cart.filter(x => x.id !== id);
+      saveCart();
+    };
+
+    window.clearCart = function() {
+      cart = [];
+      saveCart();
+    };
+
+    window.checkoutCartWhatsApp = function() {
+      if (!cart.length) return;
+      let lines = [
+        "مرحباً متجر حرش فون 👋",
+        "أرغب بطلب المنتجات التالية من السلة:",
+        ""
+      ];
+      cart.forEach((item, idx) => {
+        lines.push(`${idx + 1}. ${item.name} — العدد: ${item.qty} — السعر: ${item.price}`);
+      });
+      window.open(buildWhatsAppUrl(lines.join("\n")), "_blank");
+    };
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cart-items-list");
+      const footerEl = document.getElementById("cart-footer-actions");
+
+      if (!cart.length) {
+        listEl.innerHTML = `<div class="empty-box" style="padding: 28px 12px;">السلة فارغة حالياً.</div>`;
+        footerEl.innerHTML = "";
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-row">
+          <div style="min-width: 0; flex: 1;">
+            <div style="font-weight: 800; font-size: 0.94rem;">${escapeText(item.name)}</div>
+            <div style="color: var(--accent); font-size: 0.84rem; font-weight: 700;">${escapeText(item.price)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeCartQty('${item.id}', 1)">+</button>
+            <span style="min-width: 20px; text-align: center; font-weight: 800;">${item.qty}</span>
+            <button class="qty-btn" onclick="changeCartQty('${item.id}', -1)">-</button>
+            <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.78rem;" onclick="removeCartItem('${item.id}')">✕</button>
+          </div>
+        </div>
+      `).join("");
+
+      footerEl.innerHTML = `
+        <button class="btn btn-wa-solid" style="width: 100%; padding: 11px;" onclick="checkoutCartWhatsApp()">
+          إرسال الطلب عبر واتساب
+        </button>
+        <button class="btn btn-ghost" style="width: 100%; padding: 8px; font-size: 0.84rem;" onclick="clearCart()">
+          تفريغ السلة
+        </button>
+      `;
+    }
+
+    window.openCartModal = function() {
+      renderCartModal();
+      document.getElementById("cart-modal").classList.add("active");
+    };
+
+    window.closeCartModal = function(e) {
+      if (!e || e.target.id === "cart-modal") {
+        document.getElementById("cart-modal").classList.remove("active");
+      }
+    };
+
+    // التنقل بين الصفحات
     window.navigateTo = function(viewName) {
       document.querySelectorAll(".page-view").forEach(v => v.classList.remove("active"));
       document.getElementById("nav-home").classList.remove("active");
@@ -1113,9 +1335,10 @@
           </div>
           <div class="product-content">
             <h3 class="product-name">${escapeText(p.name)}</h3>
-            <div class="product-bottom">
-              <span class="product-price">${escapeText(p.price)}</span>
-              <button class="btn btn-ghost" style="padding: 6px 12px; font-size: 0.82rem;" onclick="openInfoModal('${p.id}')">التفاصيل</button>
+            <div class="product-price">${escapeText(p.price)}</div>
+            <div class="product-actions">
+              <button class="btn btn-wa" onclick="orderSingleProduct('${p.id}')">طلب واتساب</button>
+              <button class="btn btn-primary" onclick="addToCart('${p.id}')">+ للسلة</button>
             </div>
           </div>
         </article>
